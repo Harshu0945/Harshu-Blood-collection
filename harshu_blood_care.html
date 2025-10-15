@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshu Blood Care - Home Blood Collection</title>
+  <style>
+    :root{--accent:#c62828;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans',Arial;line-height:1.4;margin:0;color:#111}
+    header{background:linear-gradient(90deg,#ffe6e6,#fff);padding:20px 16px;border-bottom:4px solid #fee}
+    .container{max-width:980px;margin:0 auto;padding:18px}
+    h1{margin:0;font-size:1.6rem;color:var(--accent)}
+    p.lead{color:var(--muted);margin:8px 0 0}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}}
+
+    .card{background:#fff;border:1px solid #eee;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(14,14,14,0.03)}
+
+    .services{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .service{flex:1 1 160px;background:#fff7f7;border:1px solid #fee;padding:10px;border-radius:8px}
+
+    form label{display:block;font-size:0.9rem;margin-top:10px}
+    input,select,textarea{width:100%;padding:10px;margin-top:6px;border:1px solid #ddd;border-radius:8px;font-size:1rem}
+    button.primary{background:var(--accent);color:white;border:none;padding:12px 16px;border-radius:10px;margin-top:12px;cursor:pointer}
+
+    .contact-list{list-style:none;padding:0;margin:0}
+    .contact-list li{padding:8px 0;border-bottom:1px dashed #f3dcdc}
+    .small{font-size:0.9rem;color:var(--muted)}
+
+    footer{padding:18px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    .hero-row{display:flex;gap:12px;align-items:center}
+    .hero-img{min-width:120px;height:120px;background:linear-gradient(180deg,#fff,#ffecec);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+
+    .success{background:#e6ffed;border:1px solid #c6f3d0;padding:10px;border-radius:8px;color:#11662f}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="hero-row">
+        <div>
+          <h1>Harshu Blood Care</h1>
+          <p class="lead">Ghar baithe blood sample collection — Chhindwara (Home Collection Service)</p>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          <div class="small">Call / WhatsApp:</div>
+          <div style="font-weight:700">9302743171, 6263574410</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:18px">
+    <div class="grid">
+      <section>
+        <div class="card">
+          <h2 style="margin-top:0">Book Home Blood Collection</h2>
+          <p class="small">Form bharein aur hamara technician aapke ghar aaye ga.</p>
+
+          <form id="bookingForm" onsubmit="return handleSubmit(event)">
+            <label>Poora Naam <small class="small">(required)</small>
+              <input type="text" name="name" required placeholder="Aapka naam">
+            </label>
+
+            <label>Phone <small class="small">(required)</small>
+              <input type="tel" name="phone" required placeholder="9302743171">
+            </label>
+
+            <label>Address for collection <small class="small">(required)</small>
+              <textarea name="address" rows="3" required placeholder="Ghar / landmark, road, city"></textarea>
+            </label>
+
+            <label>Blood Group (agar maloom ho)</label>
+              <select name="blood_group">
+                <option value="">-- Select --</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+              </select>
+
+            <label>Preferred date & time</label>
+              <input type="datetime-local" name="preferred_dt">
+
+            <label>Notes / Special instructions</label>
+              <textarea name="notes" rows="2" placeholder="Kuch aur batayein"></textarea>
+
+            <button class="primary" type="submit">Request Collection</button>
+          </form>
+
+          <div id="result" style="margin-top:12px;display:none" class="success">Aapki request receive ho gayi hai. Hum jald call karenge.</div>
+
+          <script>
+            function handleSubmit(e){
+              e.preventDefault();
+              // Simple client-side confirmation — replace with server endpoint if you have one
+              document.getElementById('result').style.display='block';
+              // reset form after short delay
+              setTimeout(()=>{document.getElementById('bookingForm').reset()},800);
+              // In production: send data to server via fetch() or submit to email/CRM
+              return false;
+            }
+          </script>
+        </div>
+
+        <div style="margin-top:14px" class="card">
+          <h3 style="margin:0">Hamare Services</h3>
+          <div class="services">
+            <div class="service">Home blood sample collection</div>
+            <div class="service">Sample delivery to labs</div>
+            <div class="service">Emergency collection on request</div>
+            <div class="service">Phlebotomy by trained staff</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="card">
+          <h3 style="margin:0">About</h3>
+          <p class="small">Harshu Blood Care ghar par blood collection service provide karta hai — trained staff ke through safe aur hygienic sample collection. Aapka data private rakha jayega.</p>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Contact & Location</h3>
+          <ul class="contact-list">
+            <li><strong>Address:</strong><br>NEAR BUS STAND, SILVER SHINE HOTEL KE PAS, GULABRA ROAD, CHHINDWARA, MADHYA PRADESH</li>
+            <li><strong>Phone:</strong><br><a href="tel:+919302743171">9302743171</a>, <a href="tel:+916263574410">6263574410</a></li>
+            <li><strong>Email:</strong><br><a href="mailto:harshupbloodcare@gmail.com">harshupbloodcare@gmail.com</a></li>
+            <li class="small">Working hours: Mon–Sun 8:00–20:00 (adjust as needed)</li>
+          </ul>
+
+          <div style="margin-top:8px">
+            <a href="https://www.google.com/maps/search/?api=1&query=NEAR+BUS+STAND+SILVER+SHINE+HOTEL+GULABRA+ROAD+CHHINDWARA" target="_blank">Open in Google Maps</a>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="card">
+          <h3>Quick actions</h3>
+          <p class="small">Turant call karne ke liye:</p>
+          <p><a href="tel:+919302743171">Call 9302743171</a></p>
+          <p><a href="mailto:harshupbloodcare@gmail.com">Email karein</a></p>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <strong>Harshu Blood Care</strong> — Home Collection Service</div>
+      <div class="small">Website generated for demo. Agar aap chahte hain main ise internet par host kar doon (free hosting + free domain suggestions), bataiye.</div>
+    </div>
+  </footer>
+</body>
+</html>
